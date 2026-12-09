@@ -20,6 +20,10 @@ SENTENCE = (
     "more 'impossible' bugs than a thousand lines of review."
 )
 
+# Why it works: production-only bugs are almost always environment drift --
+# the code is identical, the surroundings changed -- so diffing the env
+# finds the cause faster than re-reading code that was never at fault.
+
 
 def validate(text: str) -> None:
     """Check the entry against the gate: 1-200 chars, exactly one sentence."""
